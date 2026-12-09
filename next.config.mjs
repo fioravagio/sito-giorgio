@@ -18,11 +18,12 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "base-uri 'self'",
+      "base-uri 'none'",
       "object-src 'none'",
       "frame-ancestors 'none'",
       "form-action 'self'",
       `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}`,
+      "script-src-attr 'none'",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
       "font-src 'self' data:",
@@ -30,6 +31,7 @@ const securityHeaders = [
       "frame-src https://www.youtube-nocookie.com",
       "media-src 'self'",
       "manifest-src 'self'",
+      ...(isDevelopment ? [] : ["upgrade-insecure-requests"]),
     ].join("; "),
   },
 ];

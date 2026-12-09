@@ -268,6 +268,12 @@ if (!contentSecurityPolicy?.includes("frame-src https://www.youtube-nocookie.com
 if (!contentSecurityPolicy?.includes("frame-ancestors 'none'")) {
   problems.push("Content Security Policy non impedisce l’inclusione del sito in iframe esterni");
 }
+const cspDirectives = new Set(contentSecurityPolicy?.split(";").map((part) => part.trim()));
+for (const directive of ["base-uri 'none'", "script-src-attr 'none'", "upgrade-insecure-requests"]) {
+  if (!cspDirectives.has(directive)) {
+    problems.push(`Content Security Policy di produzione priva di: ${directive}`);
+  }
+}
 if (contentSecurityPolicy?.includes("'unsafe-eval'")) {
   problems.push("Content Security Policy di produzione consente unsafe-eval");
 }
